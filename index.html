@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kernels — GPU Compute for Swift</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">
+                <span class="logo-icon">⚡</span>
+                Kernels
+            </a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#example">Example</a>
+                <a href="#benchmarks">Benchmarks</a>
+                <a href="#install">Install</a>
+            </div>
+            <a href="https://github.com/PawScale/kernels" class="btn btn-github" target="_blank">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                </svg>
+                GitHub
+            </a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-badge">Built for Apple Silicon</div>
+            <h1>GPU Compute<br><span class="gradient-text">Made Simple</span></h1>
+            <p class="hero-description">
+                A Swift framework for running Metal compute kernels on Apple Silicon. 
+                Write powerful GPU-accelerated code without the boilerplate.
+            </p>
+            <div class="hero-buttons">
+                <a href="#install" class="btn btn-primary">Get Started</a>
+                <a href="#example" class="btn btn-secondary">View Example</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="code-window">
+                <div class="code-header">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                    <span class="code-title">vector_add.metal</span>
+                </div>
+                <pre class="code-content"><code><span class="keyword">kernel void</span> <span class="function">vector_add</span>(
+    <span class="keyword">device</span> <span class="keyword">const</span> <span class="type">float</span>* a <span class="attr">[[buffer(0)]]</span>,
+    <span class="keyword">device</span> <span class="keyword">const</span> <span class="type">float</span>* b <span class="attr">[[buffer(1)]]</span>,
+    <span class="keyword">device</span> <span class="type">float</span>* c <span class="attr">[[buffer(2)]]</span>,
+    <span class="type">uint</span> id <span class="attr">[[thread_position_in_grid]]</span>
+) {
+    c[id] = a[id] + b[id];
+}</code></pre>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Why Kernels?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔥</div>
+                    <h3>Lightning Fast</h3>
+                    <p>Leverage the full power of Apple's GPU for compute-intensive workloads with minimal overhead.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧩</div>
+                    <h3>Simple API</h3>
+                    <p>Clean Swift abstractions over Metal. Load, configure, and execute kernels in just a few lines.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📦</div>
+                    <h3>Swift Package</h3>
+                    <p>Drop it into any Swift project with a single line in your Package.swift. No extra setup.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Thread-Safe</h3>
+                    <p>Run multiple kernels concurrently. All execution is thread-safe out of the box.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Built-in Benchmarks</h3>
+                    <p>Performance benchmarking tools included. Measure throughput, latency, and memory bandwidth.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛠</div>
+                    <h3>CI/CD Ready</h3>
+                    <p>Pre-configured GitHub Actions for build, test, and lint. Ship with confidence.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="example" id="example">
+        <div class="container">
+            <h2 class="section-title">Quick Example</h2>
+            <p class="section-subtitle">Vector addition in just a few lines of Swift</p>
+            <div class="example-grid">
+                <div class="code-window">
+                    <div class="code-header">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                        <span class="code-title">main.swift</span>
+                    </div>
+                    <pre class="code-content"><code><span class="keyword">import</span> Kernels
+
+<span class="comment">// Create input vectors</span>
+<span class="keyword">let</span> a = [<span class="number">1.0</span>, <span class="number">2.0</span>, <span class="number">3.0</span>, <span class="number">4.0</span>]
+<span class="keyword">let</span> b = [<span class="number">5.0</span>, <span class="number">6.0</span>, <span class="number">7.0</span>, <span class="number">8.0</span>]
+
+<span class="comment">// Load and execute the kernel</span>
+<span class="keyword">let</span> kernel = <span class="type">MetalKernel</span>(name: <span class="string">"vector_add"</span>)
+<span class="keyword">let</span> result = kernel.<span class="function">execute</span>(inputs: [a, b])
+
+<span class="comment">// result = [6.0, 8.0, 10.0, 12.0]</span></code></pre>
+                </div>
+                <div class="example-output">
+                    <div class="output-header">
+                        <span>Output</span>
+                        <span class="output-badge">GPU</span>
+                    </div>
+                    <div class="output-content">
+                        <div class="output-line">
+                            <span class="output-label">Input A:</span>
+                            <span class="output-value">[1.0, 2.0, 3.0, 4.0]</span>
+                        </div>
+                        <div class="output-line">
+                            <span class="output-label">Input B:</span>
+                            <span class="output-value">[5.0, 6.0, 7.0, 8.0]</span>
+                        </div>
+                        <div class="output-line output-result">
+                            <span class="output-label">Result:</span>
+                            <span class="output-value gradient-text">[6.0, 8.0, 10.0, 12.0]</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="benchmarks" id="benchmarks">
+        <div class="container">
+            <h2 class="section-title">Performance</h2>
+            <div class="benchmark-grid">
+                <div class="benchmark-card">
+                    <h3>Vector Addition</h3>
+                    <div class="benchmark-value">1M elements</div>
+                    <div class="benchmark-bar">
+                        <div class="benchmark-fill" data-width="95%"></div>
+                    </div>
+                    <span class="benchmark-label">~0.3ms average</span>
+                </div>
+                <div class="benchmark-card">
+                    <h3>Matrix Multiplication</h3>
+                    <div class="benchmark-value">512 × 512</div>
+                    <div class="benchmark-bar">
+                        <div class="benchmark-fill" data-width="88%"></div>
+                    </div>
+                    <span class="benchmark-label">~120 GFLOPS</span>
+                </div>
+                <div class="benchmark-card">
+                    <h3>Memory Bandwidth</h3>
+                    <div class="benchmark-value">100 MB transfer</div>
+                    <div class="benchmark-bar">
+                        <div class="benchmark-fill" data-width="92%"></div>
+                    </div>
+                    <span class="benchmark-label">~45 GB/s</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="install" id="install">
+        <div class="container">
+            <h2 class="section-title">Installation</h2>
+            <div class="install-card">
+                <p class="install-description">Add to your <code class="inline-code">Package.swift</code>:</p>
+                <div class="code-window install-code">
+                    <div class="code-header">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                        <span class="code-title">Package.swift</span>
+                        <button class="copy-btn" data-target="install-code-block">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                                <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+                            </svg>
+                            Copy
+                        </button>
+                    </div>
+                    <pre class="code-content" id="install-code-block"><code><span class="keyword">import</span> PackageDescription
+
+<span class="keyword">let</span> package = <span class="type">Package</span>(
+    name: <span class="string">"YourApp"</span>,
+    dependencies: [
+        .<span class="function">package</span>(
+            url: <span class="string">"https://github.com/PawScale/kernels.git"</span>,
+            from: <span class="string">"1.0.0"</span>
+        )
+    ],
+    targets: [
+        .<span class="function">target</span>(
+            name: <span class="string">"YourTarget"</span>,
+            dependencies: [<span class="string">"Kernels"</span>]
+        )
+    ]
+)</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <span class="logo-icon">⚡</span>
+                <span>Kernels</span>
+            </div>
+            <div class="footer-links">
+                <a href="https://github.com/PawScale/kernels" target="_blank">GitHub</a>
+                <a href="https://github.com/PawScale/kernels/tree/main/Documentation" target="_blank">Documentation</a>
+                <a href="https://github.com/PawScale/kernels/tree/main/Examples" target="_blank">Examples</a>
+            </div>
+            <p class="footer-copyright">&copy; 2026 PawScale. Built for Apple Silicon.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
